@@ -33,7 +33,7 @@ footer{color:var(--muted);font-size:11px;margin:14px 2px}.empty{padding:25px;tex
 <div class="topright">Démo</div>
 </header>
 <main>
-<div class="toolbar"><div class="subtabs"><button class="tab active" id="fullTab" onclick="setView('full')">Vue ADV / Commercial / Comptabilité</button><button class="tab" id="techTab" onclick="setView('tech')">Vue Technique</button></div><span class="note">Maquette locale de démonstration - aucune connexion aux données de l’intranet</span></div>
+<div class="toolbar"><div class="subtabs"><button class="tab active" id="fullTab" onclick="setView('full')">Vue ADV / Commercial / Comptabilité</button><button class="tab" id="techTab" onclick="setView('tech')">Vue Technique</button></div><span class="note">Maquette remplie avec les affaires KA-1091 à KA-1101 relevées le 15/12/2026 - aucune connexion à l’intranet</span></div>
 <section id="fullView">
 <div class="kpis" id="kpis"></div>
 <div class="controls"><input id="search" placeholder="Rechercher client, contrat KA, fournisseur..." oninput="render()"><select id="statusFilter" onchange="render()"><option value="">Tous les statuts</option><option>À faire</option><option>En cours</option><option>En attente</option><option>Terminé</option><option>Non applicable</option></select><button class="primary" onclick="addAffair()">+ Nouvelle affaire / contrat</button><button onclick="addClient()">+ Ajouter un client</button><button onclick="crmDemo()">Importer depuis le CRM (démo)</button><button id="undoBtn" onclick="undoLast()" disabled>↶ Rien à annuler</button><button id="archivedBtn" onclick="toggleArchived()">Affaires archivées (0)</button></div>
@@ -42,7 +42,7 @@ footer{color:var(--muted);font-size:11px;margin:14px 2px}.empty{padding:25px;tex
 <section id="techView" class="hidden"><div class="tech-intro"><b>Vue Technique - consultation uniquement</b><br>Cette vue permet de consulter les commandes, la disponibilité du matériel et les interventions. Aucune modification n'est possible. Les prix, factures, cotations, mandats et documents ADV/financiers ne sont pas affichés.</div><div class="controls"><input id="techSearch" placeholder="Rechercher client, KA, fournisseur..." oninput="render()"></div></section>
 <div class="layout"><section class="panel"><div class="panel-head"><h2 id="tableTitle">Suivi global des affaires</h2><small id="tableHint">Cliquer sur une étape pour consulter et modifier son détail</small></div><div class="table-wrap" id="tableWrap"></div><div class="legend"><b>Statuts :</b><span class="badge done">Terminé</span><span class="badge progress">En cours</span><span class="badge waiting">En attente</span><span class="badge todo">À faire</span><span class="badge na">Non applicable</span><span class="badge" style="background:var(--red);color:var(--red-t)">En retard</span></div></section>
 <aside class="panel detail"><div class="panel-head"><h2>Détail de l'étape</h2><small id="detailTag">Sélectionne une étape</small></div><div class="detail-body" id="detailContent"><div class="empty">Clique sur une cellule de la grille pour afficher les actions, dates, commentaires et documents associés.</div></div></aside></div>
-<footer>Prototype graphique et fonctionnel avec données fictives. Aucun lien réel avec le CRM, le Support, Dolibarr, Sage ou le serveur interne. Les changements effectués ici servent uniquement à tester l'ergonomie et le fonctionnement.</footer>
+<footer>Prototype rempli avec les données relevées le 15 décembre 2026 dans les dossiers serveur et les mails Zimbra de Cyrille. Les cases non cochées et les commentaires MANQUANT / BLOCAGE montrent ce qui reste à corriger ou à confirmer. Aucun lien réel avec le CRM, le Support, Dolibarr, Sage ou le serveur interne. Les changements effectués ici servent uniquement à tester l'ergonomie et le fonctionnement.</footer>
 </main>
 <script>
 const groups=[
@@ -64,16 +64,56 @@ const groups=[
 ['cloture','Clôture',['Affaire clôturée']]]}
 ];
 const allStages=groups.flatMap(g=>g.stages.map(s=>({key:s[0],name:s[1],actions:s[2],group:g.label,groupKey:g.key})));
-let clients=['Alpha SA','Beta Services','Gamma Tech'];
+let clients=['CMC','FONDATION CUOMO','MATEMONA','ACCESS','DIFFAZUR','TRAVAUX MARITIMES ET MECANIQUES','VALERIE ARNULF','NAVOTI'];
 let affairs=[
-{uid:1,client:'Alpha SA',ka:'KA-1098',supplier:'KappaData',orders:[{ref:'CMD-1098-01',supplier:'KappaData',item:'Équipements réseau',status:'Confirmée',ordered:'12/01/2026',expected:'20/01/2026',received:'',shipped:'',delivered:''}],techName:'Hichem',planned:'22/01/2026'},
-{uid:2,client:'Beta Services',ka:'KA-1120',supplier:'KappaData',orders:[{ref:'CMD-1120-01',supplier:'KappaData',item:'Routeur et accessoires',status:'À commander',ordered:'',expected:'',received:'',shipped:'',delivered:''}],techName:'Jérémie',planned:'28/01/2026'},
-{uid:3,client:'Gamma Tech',ka:'KA-1121',supplier:'DSTNY',orders:[{ref:'CMD-1121-01',supplier:'DSTNY',item:'Prestation et matériel',status:'Réceptionnée',ordered:'08/01/2026',expected:'15/01/2026',received:'15/01/2026',shipped:'',delivered:''}],techName:'Ilyas',planned:'30/01/2026'}
+{uid:1,client:'CMC',ka:'KA-1091',supplier:'À confirmer - bornes Extreme Networks AP305C',orders:[{ref:'Non renseignée',supplier:'À confirmer',item:'Bornes wifi Extreme Networks AP305C',status:'Confirmée',ordered:'25/08/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:2,client:'FONDATION CUOMO',ka:'KA-1092',supplier:'Inconnu',orders:[],techName:'À affecter',planned:''},
+{uid:3,client:'CMC',ka:'KA-1093',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02 (commun)',supplier:'Kappa Data',item:'Uptrade Stormshield - répartition à confirmer',status:'Confirmée',ordered:'14/12/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:4,client:'CMC',ka:'KA-1094',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:5,client:'MATEMONA',ka:'KA-1095',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:6,client:'ACCESS',ka:'KA-1096',supplier:'Inconnu',orders:[],techName:'À affecter',planned:''},
+{uid:7,client:'CMC',ka:'KA-1097',supplier:'MCA Technology',orders:[],techName:'À affecter',planned:''},
+{uid:8,client:'DIFFAZUR',ka:'KA-1098',supplier:'À définir - audit site',orders:[],techName:'À affecter',planned:''},
+{uid:9,client:'TRAVAUX MARITIMES ET MECANIQUES',ka:'KA-1098',supplier:'CRIS Réseaux',orders:[{ref:'BDC 20261209-01',supplier:'CRIS Réseaux',item:'Stormshield SN170 + Essential 3 ans',status:'Confirmée',ordered:'09/12/2026',expected:'Livraison directe TMML Le Lavandou',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:10,client:'VALERIE ARNULF',ka:'KA-1099',supplier:'Interne KABIA - hosting',orders:[],techName:'À affecter',planned:''},
+{uid:11,client:'NAVOTI',ka:'KA-1100',supplier:'Kappa Data probable, à confirmer',orders:[],techName:'À affecter',planned:''},
+{uid:12,client:'DIFFAZUR',ka:'KA-1101',supplier:'Interne KABIA - WordPress',orders:[],techName:'À affecter',planned:''}
 ];
-let nextUid=4, currentView='full',currentSection='grid',selected=null,showArchived=false;
+let nextUid=13, currentView='full',currentSection='grid',selected=null,showArchived=false;
 affairs.forEach(a=>a.archived=false);
 const store={};
-function initStore(){affairs.forEach(a=>{store[a.uid]={};allStages.forEach(s=>{store[a.uid][s.key]={checks:s.actions.map(()=>false),dates:s.actions.map(()=>''),planned:'',actual:'',comment:'',status:'À faire',na:false}})});seed(1,'cotation',[1,1,1,1,1,0],'Cotation client signée et validée. Passage en commande.');seed(1,'contrat',[1,1,1]);seed(1,'mandat',[1,1,1]);seed(1,'preparation',[1,1]);seed(1,'intervention',[1,0,0,0,0,0,0,0]);seed(2,'cotation',[1,1,0,0,0,0]);seed(2,'preparation',[1,0]);seed(2,'intervention',[0,0,0,0,0,0,0,0]);seed(3,'commande',[1,1,1,1,1,0,1]);seed(3,'reception',[1,1]);seed(3,'preparation',[1,1]);seed(3,'intervention',[1,1,1,1,1,1,1,1]);seed(3,'mise',[1]);store[1].cotation.actual='2026-01-05';store[1].contrat.actual='2026-01-07';store[1].mandat.actual='2026-01-09';store[1].preparation.actual='2026-01-19';store[3].commande.actual='2026-01-08';store[3].reception.actual='2026-01-15';store[3].preparation.actual='2026-01-20';store[3].intervention.actual='2026-01-27';store[3].mise.actual='2026-01-27';}
+function initStore(){affairs.forEach(a=>{store[a.uid]={};allStages.forEach(s=>{store[a.uid][s.key]={checks:s.actions.map(()=>false),dates:s.actions.map(()=>''),planned:'',actual:'',comment:'',status:'À faire',na:false}})});
+seed(1,'cotation',[0,0,0,1,0,0],'Proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : cotation fournisseur, fournisseur, devis client signé (manquant au 19/11).');
+seed(1,'contrat',[1,1,0],'Accord téléphonique affirmé par Cyrille le 25/08, signature manquante.');
+seed(1,'facturation',[0,0,0,1,1,0],'Facture de solde FA0006072 de 2 629,66 € TTC au 10/11/2026. MANQUANT : acompte client facturé/réglé, solde réglé, date de mise en service.');
+seed(1,'commande',[0,0,1,1,0,0,1],'Bornes commandées selon Cyrille le 25/08/2026. MANQUANT : fournisseur, confirmation, réception.');
+seed(2,'cotation',[0,0,0,1,0,1],'Proposition Rev. 1.2 du 07/10/2026 remise. MANQUANT : tout le reste, aucune trace dans les mails de Cyrille, fournisseur inconnu.');
+seed(3,'cotation',[1,1,1,1,0,0],'Proposition Rev. 1.0 dans le dossier, pas de PDF remis au client. Cotation Kappa commune CMC/Matemona. MANQUANT : envoi et signature client, répartition des lignes entre 1093, 1094 et 1095.');
+seed(3,'commande',[1,1,1,1,0,0,0],'BDC Kappa commun signé le 14/12/2026, part KA-1093 à confirmer.');
+seed(4,'cotation',[1,1,1,1,1,1],'Cotation Kappa FR-SQ-26-016937 du 12/11/2026. Proposition remise le 29/09, devis accepté le 06/10/2026.');
+seed(4,'contrat',[1,1,1]);seed(4,'facturation',[1,1,1,0,0,0],'Acompte FA0006098 du 13/10/2026 réglé. Solde à facturer après réception/installation.');
+seed(4,'commande',[1,1,1,1,1,1,1],'BDC 20261214-02 signé le 14/12/2026, virement fournisseur de 30 % effectué.');
+seed(4,'reception',[0,0],'AR et BL Kappa à suivre au 15/12/2026.');
+seed(5,'cotation',[1,1,1,1,1,1],'Cotation Kappa commune FR-SQ-26-016937 du 12/11/2026, proposition remise et devis accepté dans le dossier.');
+seed(5,'contrat',[1,1,1]);seed(5,'facturation',[1,1,1,0,0,0],'Acompte FA0006099 du 13/10/2026 réglé. Solde à facturer après réception/installation.');
+seed(5,'commande',[1,1,1,1,1,1,1],'Même BDC Kappa 20261214-02 que KA-1094, signé le 14/12/2026.');
+seed(5,'reception',[0,0],'AR et BL Kappa à suivre au 15/12/2026.');
+seed(6,'cotation',[0,0,0,0,0,0],'MANQUANT : dossier ACCESS non relevé, aucune trace dans les mails, fournisseur et avancement inconnus.');
+seed(7,'cotation',[1,1,0,1,1,1],'Cotation MCA Q2612872.1 du 09/10/2026, 22 510,75 € HT, bon pour accord vierge. Proposition client Rev. 1.1 du 21/10, accord affirmé le 29/10, devis signé manquant au 19/11. Modèles MCA différents de la proposition client.');
+seed(7,'contrat',[1,1,0],'Signature client à récupérer.');
+seed(7,'facturation',[1,1,1,0,0,0],'Acompte FA0006189 du 17/11/2026 réglé. Solde après livraison/installation.');
+seed(7,'commande',[1,1,0,0,0,0,0],'BLOCAGE : aucune commande MCA retrouvée dans les mails ni le dossier.');
+seed(8,'cotation',[0,0,0,1,0,0],'Proposition Rev. 1.0 remise. Devis audit non créé dans Sage au 23/11/2026. MANQUANT : montant, accord, réalisation. Attention doublon KA-1098 avec TMML.');
+seed(9,'cotation',[1,1,1,1,1,1],'Cotation CRIS S535637 du 08/12/2026, SN170 + Essential 3 ans, 1 081,70 € HT. Veeam/Arrow en commentaire : devis expiré le 15/11, aucune commande.');
+seed(9,'contrat',[1,1,1]);seed(9,'mandat',[1,1,1],'Mandat de prélèvement dans le dossier.');
+seed(9,'commande',[1,1,1,1,0,0,1],'BDC 20261209-01 signé le 09/12/2026, livraison directe TMML Le Lavandou. Confirmation et réception à suivre.');
+seed(9,'facturation',[0,0,0,0,0,0],'MANQUANT : acompte et facture de solde non relevés.');
+seed(10,'cotation',[0,0,0,1,0,0],'Tarifs envoyés le 03/11/2026 : 500 € HT mise en ligne, 1 500 € HT/an hébergement. Réflexion en cours au 04/11. MANQUANT : accord, mise en ligne, facturation.');
+seed(11,'cotation',[0,0,0,1,0,0],'Proposition du 04/11/2026, 4 766,10 € HT. BLOCAGE : financement OPEXLEASE refusé le 13/11, devis signé manquant, cotation fournisseur non retrouvée.');
+seed(11,'facturation',[0,0,0,0,0,0],'Acompte prévu 2 859,66 € TTC, solution de paiement à trouver après refus de financement.');
+seed(12,'cotation',[0,0,0,0,0,0],'Étude et proposition Rev. 1.0 du 14/12/2026, pas encore remise au client. Aucune trace dans les mails.');
+store[4].cotation.actual='2026-10-06';store[4].commande.actual='2026-12-14';store[5].commande.actual='2026-12-14';store[9].commande.actual='2026-12-09';
+}
 function seed(uid,key,arr,comment=''){let d=store[uid][key];d.checks=arr.map(Boolean);d.comment=comment;calc(uid,key)}
 function calc(uid,key){let d=store[uid][key],n=d.checks.filter(Boolean).length;d.status=d.na?'Non applicable':n===d.checks.length?'Terminé':n===0?'À faire':'En cours';return d.status}
 function badge(status){let c={'Terminé':'done','En cours':'progress','En attente':'waiting','À faire':'todo','Non applicable':'na','Commandée':'done','Confirmée':'progress','Réceptionnée':'done','À commander':'todo'}[status]||'todo';return `<span class="badge ${c}">${status}</span>`}
