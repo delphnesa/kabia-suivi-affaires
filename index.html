@@ -47,7 +47,7 @@ footer{color:var(--muted);font-size:11px;margin:14px 2px}.empty{padding:25px;tex
 <script>
 const groups=[
 {key:'adv',label:'ADV / Administratif',cls:'group-adv',stages:[
-['cotation','Cotation',['Demande de cotation fournisseur envoyée','Cotation fournisseur reçue','Cotation fournisseur acceptée','Cotation client envoyée','Cotation client signée','Cotation modifiée si nécessaire']],
+['cotation','Cotation',['Demande de cotation fournisseur envoyée','Cotation fournisseur reçue','Cotation fournisseur acceptée','Proposition commerciale / devis envoyé au client','Proposition commerciale / devis signé par le client','Proposition modifiée si nécessaire']],
 ['contrat','Contrat',['Contrat créé','Contrat envoyé au client','Contrat signé']],
 ['mandat','Mandat SEPA',['Mandat SEPA envoyé','Mandat SEPA reçu','Mandat SEPA signé']],
 ['abonnement','Abonnement',['Abonnement créé dans Dolibarr']],
@@ -83,7 +83,7 @@ let nextUid=13, currentView='full',currentSection='grid',selected=null,showArchi
 affairs.forEach(a=>a.archived=false);
 const store={};
 function initStore(){affairs.forEach(a=>{store[a.uid]={};allStages.forEach(s=>{store[a.uid][s.key]={checks:s.actions.map(()=>false),dates:s.actions.map(()=>''),planned:'',actual:'',comment:'',status:'À faire',na:false}})});
-seed(1,'cotation',[1,1,1,1,0,0],'Cotation Kappa FR-SQ-26-011762 du 19/08/2026, proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : devis client signé (manquant au 19/11).');
+seed(1,'cotation',[1,1,1,1,0,0],'Cotation Kappa FR-SQ-26-011762 du 19/08/2026, proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : proposition commerciale signée par le client (manquant au 19/11).');
 seed(1,'contrat',[1,1,0],'Accord téléphonique affirmé par Cyrille le 25/08, signature manquante.');
 seed(1,'facturation',[0,0,0,1,1,0],'Facture de solde FA0006072 de 2 629,66 € TTC au 10/11/2026. MANQUANT : acompte client facturé/réglé, solde réglé, date de mise en service.');
 seed(1,'commande',[1,1,1,1,0,0,1],'BDC Kappa signé le 17/11/2026, FRSQ26016990, Extreme EP1 3 ans, dossier EXER. Cyrille disait les bornes commandées dès le 25/08, écart à vérifier. MANQUANT : confirmation fournisseur, réception, installation.');
@@ -99,7 +99,7 @@ seed(5,'contrat',[1,1,1]);seed(5,'facturation',[1,1,1,0,0,0],'Acompte FA0006099 
 seed(5,'commande',[1,1,1,1,1,1,1],'Même BDC Kappa 20261214-02 que KA-1094, signé le 14/12/2026.');
 seed(5,'reception',[0,0],'AR et BL Kappa à suivre au 15/12/2026.');
 seed(6,'cotation',[0,0,0,0,0,0],'MANQUANT : dossier ACCESS non relevé, aucune trace dans les mails, fournisseur et avancement inconnus.');
-seed(7,'cotation',[1,1,0,1,1,1],'Cotation MCA Q2612872.1 du 09/10/2026, 22 510,75 € HT, bon pour accord vierge. Proposition client Rev. 1.1 du 21/10, accord affirmé le 29/10, devis signé manquant au 19/11. Modèles MCA différents de la proposition client.');
+seed(7,'cotation',[1,1,0,1,1,1],'Cotation MCA Q2612872.1 du 09/10/2026, 22 510,75 € HT, bon pour accord vierge. Proposition client Rev. 1.1 du 21/10, accord affirmé le 29/10, proposition signée manquante au 19/11. Modèles MCA différents de la proposition client.');
 seed(7,'contrat',[1,1,0],'Signature client à récupérer.');
 seed(7,'facturation',[1,1,1,0,0,0],'Acompte FA0006189 du 17/11/2026 réglé. Solde après livraison/installation.');
 seed(7,'commande',[1,1,0,0,0,0,0],'BLOCAGE : aucune commande MCA retrouvée dans les mails ni le dossier.');
@@ -109,7 +109,7 @@ seed(9,'contrat',[1,1,1]);seed(9,'mandat',[1,1,1],'Mandat de prélèvement dans 
 seed(9,'commande',[1,1,1,1,0,0,1],'BDC 20261209-01 signé le 09/12/2026, livraison directe TMML Le Lavandou. Confirmation et réception à suivre.');
 seed(9,'facturation',[0,0,0,0,0,0],'MANQUANT : acompte et facture de solde non relevés.');
 seed(10,'cotation',[0,0,0,1,0,0],'Tarifs envoyés le 03/11/2026 : 500 € HT mise en ligne, 1 500 € HT/an hébergement. Réflexion en cours au 04/11. MANQUANT : accord, mise en ligne, facturation.');
-seed(11,'cotation',[0,0,0,1,0,0],'Proposition du 04/11/2026, 4 766,10 € HT. BLOCAGE : financement OPEXLEASE refusé le 13/11, devis signé manquant, cotation fournisseur non retrouvée.');
+seed(11,'cotation',[0,0,0,1,0,0],'Proposition du 04/11/2026, 4 766,10 € HT. BLOCAGE : financement OPEXLEASE refusé le 13/11, proposition signée manquante, cotation fournisseur non retrouvée.');
 seed(11,'facturation',[0,0,0,0,0,0],'Acompte prévu 2 859,66 € TTC, solution de paiement à trouver après refus de financement.');
 seed(12,'cotation',[0,0,0,0,0,0],'Étude et proposition Rev. 1.0 du 14/12/2026, pas encore remise au client. Aucune trace dans les mails.');
 store[4].cotation.actual='2026-10-06';store[4].commande.actual='2026-12-14';store[5].commande.actual='2026-12-14';store[9].commande.actual='2026-12-09';
