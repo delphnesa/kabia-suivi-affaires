@@ -66,7 +66,7 @@ const groups=[
 const allStages=groups.flatMap(g=>g.stages.map(s=>({key:s[0],name:s[1],actions:s[2],group:g.label,groupKey:g.key})));
 let clients=['CMC','FONDATION CUOMO','MATEMONA','ACCESS','DIFFAZUR','TRAVAUX MARITIMES ET MECANIQUES','VALERIE ARNULF','NAVOTI'];
 let affairs=[
-{uid:1,client:'CMC',ka:'KA-1091',supplier:'À confirmer - bornes Extreme Networks AP305C',orders:[{ref:'Non renseignée',supplier:'À confirmer',item:'Bornes wifi Extreme Networks AP305C',status:'Confirmée',ordered:'25/08/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:1,client:'CMC',ka:'KA-1091',supplier:'Kappa Data',orders:[{ref:'BDC Kappa signé 20261117 - FRSQ26016990',supplier:'Kappa Data',item:'Bornes wifi Extreme EP1 3 ans',status:'Confirmée',ordered:'17/11/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
 {uid:2,client:'FONDATION CUOMO',ka:'KA-1092',supplier:'Inconnu',orders:[],techName:'À affecter',planned:''},
 {uid:3,client:'CMC',ka:'KA-1093',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02 (commun)',supplier:'Kappa Data',item:'Uptrade Stormshield - répartition à confirmer',status:'Confirmée',ordered:'14/12/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
 {uid:4,client:'CMC',ka:'KA-1094',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
@@ -83,10 +83,10 @@ let nextUid=13, currentView='full',currentSection='grid',selected=null,showArchi
 affairs.forEach(a=>a.archived=false);
 const store={};
 function initStore(){affairs.forEach(a=>{store[a.uid]={};allStages.forEach(s=>{store[a.uid][s.key]={checks:s.actions.map(()=>false),dates:s.actions.map(()=>''),planned:'',actual:'',comment:'',status:'À faire',na:false}})});
-seed(1,'cotation',[0,0,0,1,0,0],'Proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : cotation fournisseur, fournisseur, devis client signé (manquant au 19/11).');
+seed(1,'cotation',[1,1,1,1,0,0],'Cotation Kappa FR-SQ-26-011762 du 19/08/2026, proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : devis client signé (manquant au 19/11).');
 seed(1,'contrat',[1,1,0],'Accord téléphonique affirmé par Cyrille le 25/08, signature manquante.');
 seed(1,'facturation',[0,0,0,1,1,0],'Facture de solde FA0006072 de 2 629,66 € TTC au 10/11/2026. MANQUANT : acompte client facturé/réglé, solde réglé, date de mise en service.');
-seed(1,'commande',[0,0,1,1,0,0,1],'Bornes commandées selon Cyrille le 25/08/2026. MANQUANT : fournisseur, confirmation, réception.');
+seed(1,'commande',[1,1,1,1,0,0,1],'BDC Kappa signé le 17/11/2026, FRSQ26016990, Extreme EP1 3 ans, dossier EXER. Cyrille disait les bornes commandées dès le 25/08, écart à vérifier. MANQUANT : confirmation fournisseur, réception, installation.');
 seed(2,'cotation',[0,0,0,1,0,1],'Proposition Rev. 1.2 du 07/10/2026 remise. MANQUANT : tout le reste, aucune trace dans les mails de Cyrille, fournisseur inconnu.');
 seed(3,'cotation',[1,1,1,1,0,0],'Proposition Rev. 1.0 dans le dossier, pas de PDF remis au client. Cotation Kappa commune CMC/Matemona. MANQUANT : envoi et signature client, répartition des lignes entre 1093, 1094 et 1095.');
 seed(3,'commande',[1,1,1,1,0,0,0],'BDC Kappa commun signé le 14/12/2026, part KA-1093 à confirmer.');
