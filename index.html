@@ -66,7 +66,7 @@ const groups=[
 const allStages=groups.flatMap(g=>g.stages.map(s=>({key:s[0],name:s[1],actions:s[2],group:g.label,groupKey:g.key})));
 let clients=['CMC','FONDATION CUOMO','MATEMONA','ACCESS','DIFFAZUR','TRAVAUX MARITIMES ET MECANIQUES','VALERIE ARNULF','NAVOTI'];
 let affairs=[
-{uid:1,client:'CMC',ka:'KA-1091',supplier:'Kappa Data',orders:[{ref:'BDC Kappa signé 20261117 - FRSQ26016990',supplier:'Kappa Data',item:'Bornes wifi Extreme EP1 3 ans',status:'Confirmée',ordered:'17/11/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
+{uid:1,client:'CMC',ka:'KA-1091',supplier:'Kappa Data',orders:[{ref:'BDC Kappa signé 20261117 - FRSQ26016990',supplier:'Kappa Data',item:'Bornes wifi Extreme EP1 3 ans',status:'Confirmée',ordered:'17/11/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'Jérémie / Ilyas',planned:''},
 {uid:2,client:'FONDATION CUOMO',ka:'KA-1092',supplier:'Inconnu',orders:[],techName:'À affecter',planned:''},
 {uid:3,client:'CMC',ka:'KA-1093',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02 (commun)',supplier:'Kappa Data',item:'Uptrade Stormshield - répartition à confirmer',status:'Confirmée',ordered:'14/12/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
 {uid:4,client:'CMC',ka:'KA-1094',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
@@ -119,6 +119,11 @@ seed(5,'mandat',[1,1,1],'Mandat SEPA MATEMONA signé, fichier du 27/04/2023 dans
 seed(6,'mandat',[1,1,1],'Mandat SEPA ACCESS11 signé, fichier du 25/07/2024 dans SEPA_52_CLIENTS.');
 seed(7,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
 seed(11,'mandat',[1,1,1],'Mandat SEPA NAVOTI19, fichier du 03/09/2026, avec avis de correction de domiciliation SEPA.');
+seed(1,'reception',[1,1],'Les 3 bornes sont arrivées, message Mattermost de Jérémie avant le 07/12/2026, numéros de série transmis.');
+seed(1,'preparation',[1,1]);
+seed(1,'intervention',[1,0,0,1,1,1,1,1],'Borne CPCP-Direction installée à Carros fin novembre / début décembre 2026. Le 07/12, Ilyas corrige le RADIUS, tout fonctionne, clients remontent. Jérémie confirme clients connectés et adresses IP récupérées.');
+seed(1,'mise',[1],'Mise en service fonctionnelle au plus tard le 07/12/2026.');
+store[1].mise.actual='2026-12-07';
 store[4].cotation.actual='2026-10-06';store[4].commande.actual='2026-12-14';store[5].commande.actual='2026-12-14';store[9].commande.actual='2026-12-09';
 }
 function seed(uid,key,arr,comment=''){let d=store[uid][key];d.checks=arr.map(Boolean);d.comment=comment;calc(uid,key)}
