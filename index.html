@@ -112,6 +112,13 @@ seed(10,'cotation',[0,0,0,1,0,0],'Tarifs envoyés le 03/11/2026 : 500 € HT mis
 seed(11,'cotation',[0,0,0,1,0,0],'Proposition du 04/11/2026, 4 766,10 € HT. BLOCAGE : financement OPEXLEASE refusé le 13/11, proposition signée manquante, cotation fournisseur non retrouvée.');
 seed(11,'facturation',[0,0,0,0,0,0],'Acompte prévu 2 859,66 € TTC, solution de paiement à trouver après refus de financement.');
 seed(12,'cotation',[0,0,0,0,0,0],'Étude et proposition Rev. 1.0 du 14/12/2026, pas encore remise au client. Aucune trace dans les mails.');
+seed(1,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
+seed(3,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
+seed(4,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
+seed(5,'mandat',[1,1,1],'Mandat SEPA MATEMONA signé, fichier du 27/04/2023 dans SEPA_52_CLIENTS.');
+seed(6,'mandat',[1,1,1],'Mandat SEPA ACCESS11 signé, fichier du 25/07/2024 dans SEPA_52_CLIENTS.');
+seed(7,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
+seed(11,'mandat',[1,1,1],'Mandat SEPA NAVOTI19, fichier du 03/09/2026, avec avis de correction de domiciliation SEPA.');
 store[4].cotation.actual='2026-10-06';store[4].commande.actual='2026-12-14';store[5].commande.actual='2026-12-14';store[9].commande.actual='2026-12-09';
 }
 function seed(uid,key,arr,comment=''){let d=store[uid][key];d.checks=arr.map(Boolean);d.comment=comment;calc(uid,key)}
