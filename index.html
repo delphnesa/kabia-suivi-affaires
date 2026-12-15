@@ -85,7 +85,7 @@ const store={};
 function initStore(){affairs.forEach(a=>{store[a.uid]={};allStages.forEach(s=>{store[a.uid][s.key]={checks:s.actions.map(()=>false),dates:s.actions.map(()=>''),planned:'',actual:'',comment:'',status:'À faire',na:false}})});
 seed(1,'cotation',[1,1,1,1,0,0],'Cotation Kappa FR-SQ-26-011762 du 19/08/2026, proposition 1091-KA Rev. 1.0 transmise le 25/08/2026. MANQUANT : proposition commerciale signée par le client (manquant au 19/11).');
 seed(1,'contrat',[1,1,0],'Accord téléphonique affirmé par Cyrille le 25/08, signature manquante.');
-seed(1,'facturation',[0,0,0,1,1,0],'Facture de solde FA0006072 de 2 629,66 € TTC au 10/11/2026. MANQUANT : acompte client facturé/réglé, solde réglé, date de mise en service.');
+seed(1,'facturation',[0,0,0,1,1,0],'Facture de solde FA0006072 de 2 629,66 € TTC au 10/11/2026. Prélèvement du solde KA1091 préparé, fichier SEPA du 15/12/2026, mail du 11/12/2026. MANQUANT : acompte client facturé/réglé, encaissement du solde à confirmer, date de mise en service.');
 seed(1,'commande',[1,1,1,1,0,0,1],'BDC Kappa signé le 17/11/2026, FRSQ26016990, Extreme EP1 3 ans, dossier EXER. Cyrille disait les bornes commandées dès le 25/08, écart à vérifier. MANQUANT : confirmation fournisseur, réception, installation.');
 seed(2,'cotation',[0,0,0,1,0,1],'Proposition Rev. 1.2 du 07/10/2026 remise. MANQUANT : tout le reste, aucune trace dans les mails de Cyrille, fournisseur inconnu.');
 seed(3,'cotation',[1,1,1,1,0,0],'Proposition Rev. 1.0 dans le dossier, pas de PDF remis au client. Cotation Kappa commune CMC/Matemona. MANQUANT : envoi et signature client, répartition des lignes entre 1093, 1094 et 1095.');
