@@ -69,7 +69,7 @@ const allStages=groups.flatMap(g=>g.stages.map(s=>({key:s[0],name:s[1],actions:s
 let clients=['CMC','FONDATION CUOMO','MATEMONA','ACCESS','DIFFAZUR','TRAVAUX MARITIMES ET MECANIQUES','VALERIE ARNULF','NAVOTI'];
 let affairs=[
 {uid:1,client:'CMC',ka:'KA-1091',type:'Matériel + abonnement',supplier:'Kappa Data',orders:[{ref:'BDC Kappa signé 20261117 - FRSQ26016990',supplier:'Kappa Data',item:'Bornes wifi Extreme EP1 3 ans',status:'Confirmée',ordered:'17/11/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'Jérémie / Ilyas',planned:''},
-{uid:2,client:'FONDATION CUOMO',ka:'KA-1092',type:'Matériel',supplier:'Inconnu',orders:[],techName:'À affecter',planned:''},
+{uid:2,client:'FONDATION CUOMO',ka:'KA-1092',type:'Matériel',supplier:'MCA Technology',orders:[],techName:'À affecter',planned:''},
 {uid:3,client:'CMC',ka:'KA-1093',type:'Matériel + abonnement',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02 (commun)',supplier:'Kappa Data',item:'Uptrade Stormshield - répartition à confirmer',status:'Confirmée',ordered:'14/12/2026',expected:'',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
 {uid:4,client:'CMC',ka:'KA-1094',type:'Matériel + abonnement',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
 {uid:5,client:'MATEMONA',ka:'KA-1095',type:'Matériel + abonnement',supplier:'Kappa Data',orders:[{ref:'BDC 20261214-02',supplier:'Kappa Data',item:'Uptrade Stormshield 10Gb CMC/Matemona',status:'Confirmée',ordered:'14/12/2026',expected:'AR et BL à suivre',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
@@ -89,7 +89,7 @@ seed(1,'cotation',[1,1,1,0],'Cotation Kappa FR-SQ-26-011762 du 19/08/2026, propo
 seed(1,'contrat',[1,1,0],'Accord téléphonique affirmé par Cyrille le 25/08, signature manquante.');
 seed(1,'facturation_acompte',[1,1,1],'Acompte facture 5983 déduit sur le solde.');seed(1,'facturation_solde',[1,1,1],'Acompte facture 5983 déduit sur le solde. Facture de solde FA0006072 du 08/10/2026, 2 191,37 € HT / 2 629,64 € TTC, solde dû 0 dans Sage. Prélèvement du solde KA1091, fichier SEPA du 15/12/2026. MANQUANT : date de mise en service.');
 seed(1,'commande',[1,1,0,0,1],'BDC Kappa signé le 17/11/2026, FRSQ26016990, Extreme EP1 3 ans, dossier EXER. Cyrille disait les bornes commandées dès le 25/08, écart à vérifier. MANQUANT : confirmation fournisseur, réception, installation.');
-seed(2,'cotation',[0,0,0,0],'Proposition Rev. 1.2 du 07/10/2026 remise. MANQUANT : tout le reste, aucune trace dans les mails de Cyrille, fournisseur inconnu.');
+seed(2,'cotation',[1,1,0,0],'Cotation MCA PF_Q2611355_1 du 08/09/2026 dans le dossier. Proposition Rev. 1.2 du 07/10/2026 remise au client. MANQUANT : signature client, commande, facturation, aucune trace dans les mails de Cyrille.');
 seed(3,'cotation',[1,1,1,0],'Proposition Rev. 1.0 dans le dossier, pas de PDF remis au client. Cotation Kappa commune CMC/Matemona. MANQUANT : envoi et signature client, répartition des lignes entre 1093, 1094 et 1095.');
 seed(3,'commande',[1,1,0,0,0],'BDC Kappa commun signé le 14/12/2026, part KA-1093 à confirmer.');
 seed(4,'cotation',[1,1,1,0],'Cotation Kappa FR-SQ-26-016937 du 12/11/2026. Proposition remise le 29/09, devis accepté le 06/10/2026.');
@@ -100,7 +100,7 @@ seed(5,'cotation',[1,1,1,0],'Cotation Kappa commune FR-SQ-26-016937 du 12/11/202
 seed(5,'contrat',[1,1,1]);seed(5,'facturation_acompte',[1,1,1],'Acompte FA0006099 du 13/10/2026 réglé. Solde à facturer après réception/installation.');seed(5,'facturation_solde',[0,0,0],'Solde à facturer après réception, installation et mise en service.');
 seed(5,'commande',[1,1,1,1,1],'Même BDC Kappa 20261214-02 que KA-1094, signé le 14/12/2026.');
 seed(5,'reception',[0,0],'AR et BL Kappa à suivre au 15/12/2026.');
-seed(6,'cotation',[0,0,0,0],'MANQUANT : dossier ACCESS non relevé, aucune trace dans les mails, fournisseur et avancement inconnus.');
+seed(6,'cotation',[0,0,0,0],'Dossier réel dans Groupe Roberta/08 - Access. MANQUANT : cotation fournisseur FTTH, accord client, commande, aucune trace dans les mails.');seed(6,'contrat',[1,1,0],'Proposition Rev. 1.0 du 09/10/2026 remise au client, signature manquante.');
 seed(7,'cotation',[1,1,0,1],'Cotation MCA Q2612872.1 du 09/10/2026, 22 510,75 € HT, bon pour accord vierge. Proposition client Rev. 1.1 du 21/10, accord affirmé le 29/10, proposition signée manquante au 19/11. Modèles MCA différents de la proposition client.');
 seed(7,'contrat',[1,1,0],'Signature client à récupérer.');
 seed(7,'facturation_acompte',[1,1,1],'Acompte FA0006189 du 17/11/2026 réglé. Solde après livraison/installation.');seed(7,'facturation_solde',[0,0,0],'Solde à facturer après réception, installation et mise en service.');
@@ -113,7 +113,7 @@ seed(9,'facturation_acompte',[0,0,0],'MANQUANT : acompte non relevé.');seed(9,'
 seed(10,'cotation',[0,0,0,0],'Tarifs envoyés le 03/11/2026 : 500 € HT mise en ligne, 1 500 € HT/an hébergement. Réflexion en cours au 04/11. MANQUANT : accord, mise en ligne, facturation.');
 seed(11,'cotation',[0,0,0,0],'Proposition du 04/11/2026, 4 766,10 € HT. BLOCAGE : financement OPEXLEASE refusé le 13/11, proposition signée manquante, cotation fournisseur non retrouvée.');
 seed(11,'facturation_acompte',[0,0,0],'Acompte prévu 2 859,66 € TTC, solution de paiement à trouver après refus de financement.');
-seed(12,'cotation',[0,0,0,0],'Étude et proposition Rev. 1.0 du 14/12/2026, pas encore remise au client. Aucune trace dans les mails.');
+seed(12,'cotation',[0,0,0,0],'Cahier des charges client du 25/11/2026, estimations temps Statamic et WordPress du 09/12, proposition Rev. 1.0 du 14/12/2026 pas encore remise au client. Aucune trace dans les mails.');
 seed(1,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
 seed(3,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
 seed(4,'mandat',[1,1,1],'Mandat SEPA CMC21302 dans SEPA_52_CLIENTS, fichier du 08/12/2023.');
