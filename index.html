@@ -33,7 +33,7 @@ footer{color:var(--muted);font-size:11px;margin:14px 2px}.empty{padding:25px;tex
 <div class="topright">Démo</div>
 </header>
 <main>
-<div class="toolbar"><div class="subtabs"><button class="tab active" id="fullTab" onclick="setView('full')">Vue ADV / Commercial / Comptabilité</button><button class="tab" id="techTab" onclick="setView('tech')">Vue Technique</button></div><span class="note">Maquette remplie avec les affaires KA-EXEMPLE à KA-1101 relevées le 15/12/2026, colonnes refaites le 16/12/2026 : groupes visibles, étapes non bloquantes - aucune connexion à l’intranet</span></div>
+<div class="toolbar"><div class="subtabs"><button class="tab active" id="fullTab" onclick="setView('full')">Vue ADV / Commercial / Comptabilité</button><button class="tab" id="techTab" onclick="setView('tech')">Vue Technique</button></div><span class="note">Maquette remplie avec les affaires KA-EXEMPLE à KA-EXEMPLE relevées le 15/12/2026, colonnes refaites le 16/12/2026 : groupes visibles, étapes non bloquantes - aucune connexion à l’intranet</span></div>
 <section id="fullView">
 <div class="kpis" id="kpis"></div>
 <div class="controls"><input id="search" placeholder="Rechercher client, contrat KA, fournisseur..." oninput="render()"><select id="statusFilter" onchange="render()"><option value="">Tous les statuts</option><option>À faire</option><option>En cours</option><option>En attente</option><option>Terminé</option><option>Non applicable</option></select><button class="primary" onclick="addAffair()">+ Nouvelle affaire / contrat</button><button onclick="addClient()">+ Ajouter un client</button><button onclick="crmDemo()">Importer depuis le CRM (démo)</button><button id="undoBtn" onclick="undoLast()" disabled>↶ Rien à annuler</button><button id="archivedBtn" onclick="toggleArchived()">Affaires archivées (0)</button></div>
@@ -77,9 +77,9 @@ let affairs=[
 {uid:7,client:'CLIENT EXEMPLE A',ka:'KA-EXEMPLE',type:'Matériel + abonnement',supplier:'Fournisseur exemple',orders:[],techName:'À affecter',planned:''},
 {uid:8,client:'CLIENT EXEMPLE E',ka:'KA-EXEMPLE',type:'Services',supplier:'À définir - audit site',orders:[],techName:'À affecter',planned:''},
 {uid:9,client:'CLIENT EXEMPLE F',ka:'KA-EXEMPLE',type:'Matériel + abonnement',supplier:'Fournisseur exemple',orders:[{ref:'BDC 20261209-01',supplier:'Fournisseur exemple',item:'exemple SN170 + Essential 3 ans',status:'Confirmée',ordered:'09/12/2026',expected:'Livraison directe TMML Le Lavandou',received:'',shipped:'',delivered:''}],techName:'À affecter',planned:''},
-{uid:10,client:'CLIENT EXEMPLE G',ka:'KA-EXEMPLE',type:'Services',supplier:'Interne KABIA - hosting',orders:[],techName:'À affecter',planned:''},
-{uid:11,client:'CLIENT EXEMPLE H',ka:'KA-1100',type:'Matériel + abonnement',supplier:'Fournisseur exemple probable, à confirmer',orders:[],techName:'À affecter',planned:''},
-{uid:12,client:'CLIENT EXEMPLE E',ka:'KA-1101',type:'Services',supplier:'Interne KABIA - WordPress',orders:[],techName:'À affecter',planned:''}
+{uid:10,client:'CLIENT EXEMPLE G',ka:'KA-EXEMPLE',type:'Services',supplier:'Fournisseur exemple',orders:[],techName:'À affecter',planned:''},
+{uid:11,client:'CLIENT EXEMPLE H',ka:'KA-EXEMPLE',type:'Matériel + abonnement',supplier:'Fournisseur exemple probable, à confirmer',orders:[],techName:'À affecter',planned:''},
+{uid:12,client:'CLIENT EXEMPLE E',ka:'KA-EXEMPLE',type:'Services',supplier:'Fournisseur exemple',orders:[],techName:'À affecter',planned:''}
 ];
 let nextUid=13, currentView='full',currentSection='grid',selected=null,showArchived=false;
 affairs.forEach(a=>a.archived=false);
@@ -135,7 +135,7 @@ seed(12,'contrat',[1,0,0],'Commentaire exemple - vraie date a renseigner.');
 store[4].cotation.actual='2026-10-06';store[4].commande.actual='2026-12-14';store[5].commande.actual='2026-12-14';store[9].commande.actual='2026-12-09';
 }
 function applyTypeRule(a){let d=store[a.uid]&&store[a.uid].abonnement;if(!d)return;if(a.type==='Matériel'){d.na=true;d.checks=d.checks.map(()=>false);if(!d.comment)d.comment='Non applicable automatique : affaire matériel sans abonnement.'}else if(d.na&&d.comment.startsWith('Non applicable automatique')){d.na=false;d.comment=''}calc(a.uid,'abonnement')}
-function seed(uid,key,arr,comment='',dates){let d=store[uid][key];d.checks=arr.map(Boolean);if(dates)d.dates=dates;d.comment=comment;calc(uid,key)}
+function seed(uid,key,arr,comment='',dates){let d=store[uid][key];d.checks=arr.map(Boolean);d.dates=arr.map((v,i)=>v?'28/12/2026':'');if(dates)d.dates=dates;d.comment=comment;calc(uid,key)}
 function calc(uid,key){let d=store[uid][key],n=d.checks.filter(Boolean).length;d.status=d.na?'Non applicable':n===d.checks.length?'Terminé':n===0?'À faire':'En cours';return d.status}
 function badge(status){let c={'Terminé':'done','En cours':'progress','En attente':'waiting','À faire':'todo','Non applicable':'na','Commandée':'done','Confirmée':'progress','Réceptionnée':'done','À commander':'todo'}[status]||'todo';return `<span class="badge ${c}">${status}</span>`}
 function render(){if(currentView==='tech'){renderTech();return}if(currentSection==='orders'){renderOrders(false);return}if(currentSection==='interventions'){renderInterventions(false);return}renderGrid()}
